@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+@plugin "daisyui/theme" {
+  name: "ugpmod";
+  default: true;
+  color-scheme: light;
+  --color-primary: #002D62;
+  --color-primary-content: #ffffff;
+  --color-secondary: #EE7203;
+  --color-secondary-content: #ffffff;
+  --color-accent: #EE7203;
+  --color-accent-content: #ffffff;
+  --color-neutral: #001F4D;
+  --color-neutral-content: #ffffff;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f6f8;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #121826;
+  --color-info: #005FB6;
+  --color-success: #1f7a4d;
+  --color-warning: #EE7203;
+  --color-error: #ce1126;
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #002D62;
+  --color-navy-deep: #001a40;
+  --color-acf-orange: #EE7203;
+  --color-gold: #EE7203;
+  --color-rdc-blue: #005FB6;
+  --color-rdc-red: #ce1126;
+  --color-paper: #f4f6f8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #f4f6f8;
+  color: #121826;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.acf-orange {
+  color: #EE7203;
+}
+
+.bg-acf-orange {
+  background-color: #EE7203;
+}
+
+.border-acf-orange {
+  border-color: #EE7203;
+}
+
+.state-line {
+  width: 4px;
+  background: linear-gradient(
+    to bottom,
+    #002D62 0 40%,
+    #EE7203 40% 70%,
+    #ce1126 70% 100%
+  );
+}
+
+.state-line-h {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    #002D62 0 40%,
+    #EE7203 40% 70%,
+    #ce1126 70% 100%
+  );
+}
+
+.hero-visual {
+  position: relative;
+  color: #fff;
+  background-color: #001a40;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(0, 26, 64, 0.45) 0%,
+      rgba(0, 45, 98, 0.72) 42%,
+      rgba(0, 26, 64, 0.92) 80%,
+      rgba(0, 26, 64, 0.98) 100%
+    ),
+    url("/hero/hero-port.png");
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+}
+
+.hero-shot {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #002D62;
+  border-radius: 2px;
+}
+
+.hero-shot img {
+  height: 8.5rem;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hero-shot img {
+    height: 10.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+

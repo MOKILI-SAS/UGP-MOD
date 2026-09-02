@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo UGP-MOD">
+  <circle cx="256" cy="256" r="252" fill="#071448"/>
+  <circle cx="256" cy="256" r="248" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <g transform="translate(256 168)">
+    <path d="M-78 -92 H78 V70 L0 128 L-78 70 Z" fill="#0a1f73"/>
+    <path d="M-66 -92 H-48 V78 L-66 66 Z" fill="#ffffff"/>
+    <path d="M-30 -92 H-12 V96 L-30 86 Z" fill="#ffffff"/>
+    <path d="M6 -92 H24 V96 L6 86 Z" fill="#ffffff"/>
+    <path d="M42 -92 H60 V78 L42 66 Z" fill="#ffffff"/>
+    <path d="M-72 -8
+      C-70 -48 -40 -78 -8 -86
+      C18 -92 38 -70 52 -42
+      C62 -20 70 8 58 28
+      C48 46 28 62 8 78
+      C-6 88 -18 78 -28 62
+      C-42 42 -50 18 -58 -4
+      C-64 -22 -72 8 -72 -8 Z" fill="#4aa3d9" opacity="0.95"/>
+    <rect x="-6" y="-28" width="12" height="86" rx="3" fill="#f5c518"/>
+    <circle cx="0" cy="-40" r="22" fill="#f5c518"/>
+    <circle cx="0" cy="-40" r="10" fill="#ce1126"/>
+  </g>
+  <text x="256" y="360" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">UGP-MOD</text>
+  <text x="256" y="392" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="1.2">UNITE DE GESTION DU PROGRAMME</text>
+  <text x="256" y="412" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="1.2">DE MODERNISATION DE LA DOUANE</text>
+</svg>

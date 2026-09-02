@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ugpmod
+      MYSQL_USER: ugpmod
+      MYSQL_PASSWORD: ugpmod
+      MYSQL_ROOT_PASSWORD: ugpmod_root
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ugpmod_mysql:/var/lib/mysql
+
+volumes:
+  ugpmod_mysql:
