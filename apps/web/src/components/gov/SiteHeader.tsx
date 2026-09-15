@@ -286,19 +286,7 @@ export function SiteHeader() {
 
           {/* RIGHT: SINGLE-LINE BUTTONS (LANGUAGE + RED PILL CTA) */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            {/* SEARCH ICON LINK */}
-            <Link
-              to="/actualites"
-              title="Rechercher sur le portail"
-              className={`p-2 rounded-full transition-colors ${
-                isTransparent
-                  ? "text-white/80 hover:text-white hover:bg-white/10"
-                  : "text-slate-600 hover:text-[#0055B8] hover:bg-slate-100"
-              }`}
-            >
-              <Search className="size-4" />
-            </Link>
-
+           
             {/* LANGUAGE SWITCHER */}
             <div className="hidden sm:flex items-center">
               <LanguageSwitcher />
