@@ -8,3 +8,5 @@ build
 .vite
 coverage
 apps/api/uploads
+/Hero/
+/finance.png

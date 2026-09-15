@@ -1,166 +1,126 @@
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { INSTITUTION } from "@ugpmod/shared";
 import { 
-  MessageSquare, 
-  Facebook, 
-  Instagram, 
-  Twitter, 
-  Youtube, 
-  Linkedin, 
-  ExternalLink 
+  MapPin, 
+  Mail, 
+  Phone, 
+  ExternalLink,
+  AlertTriangle
 } from "lucide-react";
 
 export function SiteFooter() {
-  const { t } = useTranslation();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 bg-[#0055B8] text-white">
-      {/* SOCIAL MEDIA CALLOUT & ICONS ACF STYLE (SCREENSHOT 5) */}
-      <div className="mx-auto max-w-7xl px-4 pt-16 pb-12 text-center">
-        {/* CENTER EMBLEM */}
-        <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-white/10 p-2 backdrop-blur-xs">
-          <img
-            src="/brand/logo-ugp-mod.png"
-            alt="UGP-MOD"
-            className="size-12 rounded-full object-cover"
-          />
-        </div>
+    <footer className="bg-[#0B2559] text-white pt-16 pb-10">
+      <div className="mx-auto max-w-7xl px-4">
+        {/* 4 COLUMNS FOOTER (SCREENSHOT 5) */}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 pb-14 border-b border-white/10">
+          {/* COL 1: INSTITUTIONAL LOGOS & CONTACT INFO (COL 4) */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              {/* 1. UGP-MOD LOGO (FIRST) */}
+              <div className="flex items-center gap-2 shrink-0">
+                <img
+                  src="/brand/logo-ugp-mod.png"
+                  alt="UGP-MOD"
+                  className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-white p-0.5 object-cover shrink-0"
+                />
+                <div className="leading-tight">
+                  <span className="block font-display text-base font-black tracking-tight text-white">
+                    UGP-MOD
+                  </span>
+                  <span className="block text-[9px] font-bold uppercase tracking-wider text-[#93C5FD]">
+                    Programme Modernisation
+                  </span>
+                </div>
+              </div>
 
-        <p className="mx-auto max-w-xl text-base font-medium text-white/95">
-          Si vous voulez découvrir en images notre actualité et nos réalisations, suivez-nous sur les réseaux sociaux !
-        </p>
+              {/* VERTICAL DIVIDER */}
+              <div className="h-7 w-px bg-white/20 mx-0.5 hidden sm:block" />
 
-        {/* SOCIAL ICONS ROW */}
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          {[
-            { Icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-            { Icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-            { Icon: Twitter, href: "https://twitter.com", label: "X" },
-            { Icon: Youtube, href: "https://youtube.com", label: "YouTube" },
-            { Icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-          ].map(({ Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="flex size-10 items-center justify-center rounded-full bg-white text-[#0055B8] transition-all duration-200 hover:scale-110 hover:bg-[#EE7203] hover:text-white shadow-xs"
-            >
-              <Icon className="size-5" />
-            </a>
-          ))}
-        </div>
-      </div>
+              {/* 2. MINISTÈRE DES FINANCES LOGO (SECOND) */}
+              <div className="rounded-lg bg-white p-1 sm:p-1.5 shadow-sm shrink-0 flex items-center">
+                <img
+                  src="/brand/logo-minfin-rdc.png"
+                  alt="Ministère des Finances - RDC"
+                  className="h-7 sm:h-8 w-auto object-contain"
+                />
+              </div>
+            </div>
 
-      {/* 4-COLUMN FOOTER LINKS GRID (SCREENSHOT 5) */}
-      <div className="border-t border-white/20">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 md:grid-cols-4">
-          {/* COL 1: QUI SOMMES-NOUS */}
-          <div>
-            <h3 className="text-sm font-black uppercase tracking-wider text-white">
-              Qui sommes-nous ?
+            <div className="pt-2 text-xs text-white/80 space-y-2.5 leading-relaxed">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="size-4 text-[#93C5FD] shrink-0 mt-0.5" />
+                <span>
+                  {INSTITUTION.legalName}<br />
+                  {INSTITUTION.tutelle} · {INSTITUTION.address}
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Mail className="size-4 text-[#93C5FD] shrink-0" />
+                <a href={`mailto:${INSTITUTION.email}`} className="hover:text-white hover:underline transition-colors">
+                  {INSTITUTION.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Phone className="size-4 text-[#93C5FD] shrink-0" />
+                <a href={`tel:${INSTITUTION.phone}`} className="hover:text-white transition-colors">
+                  {INSTITUTION.phone}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* COL 2: LIENS UTILES (COL 2) */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-black uppercase tracking-widest text-[#93C5FD] mb-4">
+              Liens utiles
             </h3>
-            <ul className="mt-4 space-y-2 text-xs font-medium text-white/80">
+            <ul className="space-y-2.5 text-xs font-medium text-white/85">
+              <li>
+                <Link to="/" className="hover:text-white hover:underline transition-colors">
+                  Accueil
+                </Link>
+              </li>
               <li>
                 <Link to="/a-propos" className="hover:text-white hover:underline transition-colors">
-                  Nous découvrir
+                  Institution & Mandat
                 </Link>
               </li>
               <li>
                 <Link to="/programme" className="hover:text-white hover:underline transition-colors">
-                  Nos 5 axes stratégiques
-                </Link>
-              </li>
-              <li>
-                <Link to="/realisations" className="hover:text-white hover:underline transition-colors">
-                  Réalisations & Impact
-                </Link>
-              </li>
-              <li>
-                <Link to="/actualites" className="hover:text-white hover:underline transition-colors">
-                  Actualités officielles
-                </Link>
-              </li>
-              <li>
-                <span className="text-white/60">Transparence budgétaire (400M USD)</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* COL 2: AGIR AVEC NOUS */}
-          <div>
-            <h3 className="text-sm font-black uppercase tracking-wider text-white">
-              Agir avec nous
-            </h3>
-            <ul className="mt-4 space-y-2 text-xs font-medium text-white/80">
-              <li>
-                <Link to="/marches" className="hover:text-white hover:underline transition-colors">
-                  Appels d'offres & Marchés
+                  Les 9 Axes Stratégiques
                 </Link>
               </li>
               <li>
                 <Link to="/services" className="hover:text-white hover:underline transition-colors">
-                  E-Services douaniers
-                </Link>
-              </li>
-              <li>
-                <Link to="/documents" className="hover:text-white hover:underline transition-colors">
-                  Documentation & Textes légaux
+                  E-Services Douaniers
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-white hover:underline transition-colors">
-                  Devenir partenaire institutionnel
+                  Contact & Accès
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* COL 3: CONTACTEZ-NOUS */}
-          <div>
-            <h3 className="text-sm font-black uppercase tracking-wider text-white">
-              Contactez-nous
+          {/* COL 3: RÉFÉRENCES INSTITUTIONNELLES (COL 3) */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-black uppercase tracking-widest text-[#93C5FD] mb-4">
+              Références institutionnelles
             </h3>
-            <ul className="mt-4 space-y-2 text-xs font-medium text-white/80">
-              <li>
-                <Link to="/contact" className="hover:text-white hover:underline transition-colors">
-                  Formulaire de contact
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-white hover:underline transition-colors">
-                  Signalement éthique & intégrité
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-white hover:underline transition-colors">
-                  Relations presse & communication
-                </Link>
-              </li>
-              <li>
-                <span className="block text-white/70">{INSTITUTION.address}</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* COL 4: NOTRE RESEAU INTERNATIONAL & TUTELLE */}
-          <div>
-            <h3 className="text-sm font-black uppercase tracking-wider text-white">
-              Tutelles & Réseau
-            </h3>
-            <ul className="mt-4 space-y-2 text-xs font-medium text-white/80">
+            <ul className="space-y-2.5 text-xs font-medium text-white/85">
               <li>
                 <a
                   href="https://presidence.cd"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-white hover:underline transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-white hover:underline transition-colors"
                 >
-                  <span>{t("footer.presidency")}</span>
-                  <ExternalLink className="size-3" />
+                  <span>Présidence de la République</span>
+                  <ExternalLink className="size-3 text-white/50" />
                 </a>
               </li>
               <li>
@@ -168,10 +128,10 @@ export function SiteFooter() {
                   href="https://www.primature.cd"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-white hover:underline transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-white hover:underline transition-colors"
                 >
-                  <span>{t("footer.primature")}</span>
-                  <ExternalLink className="size-3" />
+                  <span>Primature</span>
+                  <ExternalLink className="size-3 text-white/50" />
                 </a>
               </li>
               <li>
@@ -179,10 +139,10 @@ export function SiteFooter() {
                   href={INSTITUTION.parentSite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-white hover:underline transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-white hover:underline transition-colors"
                 >
-                  <span>{t("footer.finances")}</span>
-                  <ExternalLink className="size-3" />
+                  <span>Ministère des Finances</span>
+                  <ExternalLink className="size-3 text-white/50" />
                 </a>
               </li>
               <li>
@@ -190,52 +150,92 @@ export function SiteFooter() {
                   href={INSTITUTION.dgdaSite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-white hover:underline transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-white hover:underline transition-colors"
                 >
-                  <span>{t("footer.dgda")}</span>
-                  <ExternalLink className="size-3" />
+                  <span>DGDA (Douanes et Accises)</span>
+                  <ExternalLink className="size-3 text-white/50" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://assemblee-nationale.cd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-white hover:underline transition-colors"
+                >
+                  <span>Assemblée Nationale</span>
+                  <ExternalLink className="size-3 text-white/50" />
                 </a>
               </li>
             </ul>
           </div>
-        </div>
-      </div>
 
-      {/* BOTTOM LEGAL BAR */}
-      <div className="border-t border-white/10 bg-[#004799]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-white/75">
+          {/* COL 4: PUBLICATIONS & CTA SIGNALER (COL 3) */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-black uppercase tracking-widest text-[#93C5FD] mb-4">
+              Publications
+            </h3>
+            <ul className="space-y-2.5 text-xs font-medium text-white/85">
+              <li>
+                <Link to="/documents" className="hover:text-white hover:underline transition-colors">
+                  Textes légaux (Arrêtés 056 & 057)
+                </Link>
+              </li>
+              <li>
+                <Link to="/actualites" className="hover:text-white hover:underline transition-colors">
+                  Communiqués officiels
+                </Link>
+              </li>
+              <li>
+                <Link to="/marches" className="hover:text-white hover:underline transition-colors">
+                  Avis d'appels d'offres
+                </Link>
+              </li>
+              <li>
+                <Link to="/realisations" className="hover:text-white hover:underline transition-colors">
+                  Plan d'investissement (801 M USD)
+                </Link>
+              </li>
+            </ul>
+
+            {/* WHITE PILL BUTTON WITH RED TEXT (SCREENSHOT 5) */}
+            <div className="pt-5">
+              <Link
+                to="/contact#signalement"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#D0122D] shadow-md transition-all duration-200 hover:bg-slate-100 hover:scale-[1.02]"
+              >
+                <AlertTriangle className="size-4" />
+                <span>Signaler une activité</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* BOTTOM LEGAL BAR */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <p>
-            © {year} {t("brand.tutelle")} — {t("brand.unit")} ({INSTITUTION.shortName})
+            © {year} {INSTITUTION.tutelle} — {INSTITUTION.legalName} ({INSTITUTION.shortName}). Tous droits réservés.
           </p>
-          <div className="flex gap-4">
+          <div className="flex items-center gap-5 text-white/60">
             <Link to="/mentions-legales" className="hover:text-white transition-colors">
               Mentions Légales
             </Link>
+            <span>·</span>
             <Link to="/accessibilite" className="hover:text-white transition-colors">
               Accessibilité
             </Link>
+            <span>·</span>
             <a
-              className="font-bold text-[#EE7203] hover:underline"
+              className="font-bold text-[#F59E0B] hover:underline"
               href="https://mokili.io"
               target="_blank"
               rel="noopener noreferrer"
             >
-              MOKILI FRAMEWORK
+              Propulsé par MOKILI
             </a>
           </div>
         </div>
       </div>
-
-      {/* FLOATING WHATSAPP / CONTACT BUTTON ACF STYLE */}
-      <a
-        href="https://wa.me/243810000000"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-[#1EBE5D]"
-        title="Contacter l'UGP-MOD sur WhatsApp"
-      >
-        <MessageSquare className="size-7 fill-white" />
-      </a>
     </footer>
   );
 }
